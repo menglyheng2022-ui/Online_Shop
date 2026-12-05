@@ -19,5 +19,13 @@ app.use('/uploads', express.static(path.resolve(process.cwd(), 'uploads'), { dot
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: 'draft-7', legacyHeaders: false }));
 app.get('/api/health', (_req, res) => res.json({ success: true, data: { status: 'ok' } }));
 app.use('/api', apiRoutes);
+if (process.env.NODE_ENV === 'production') {
+  const frontendDist = path.resolve(process.cwd(), '..', 'frontend', 'dist');
+  app.use(express.static(frontendDist, { index: 'index.html' }));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api/') || req.path.startsWith('/uploads/')) return next();
+    res.sendFile(path.join(frontendDist, 'index.html'));
+  });
+}
 app.use((_req, res) => res.status(404).json({ success: false, error: { message: 'Route not found' } }));
 app.use(errorHandler);

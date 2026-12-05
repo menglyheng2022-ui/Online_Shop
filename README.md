@@ -218,6 +218,44 @@ npm --prefix frontend run build
 
 ---
 
+## Railway Deployment
+
+The repository includes a root `Dockerfile` and `railway.toml`. It deploys the Vue frontend and Express API as one web service.
+
+1. Create a Railway project and add a **MySQL** service.
+2. Create a **GitHub** web service from this repository. Railway will use the root Dockerfile.
+3. Add these variables to the web service:
+
+```env
+DATABASE_URL=${{MySQL.DATABASE_URL}}
+NODE_ENV=production
+COOKIE_SECURE=true
+FRONTEND_ORIGIN=https://${{RAILWAY_PUBLIC_DOMAIN}}
+PUBLIC_API_URL=https://${{RAILWAY_PUBLIC_DOMAIN}}
+SEED_ADMIN_EMAIL=admin@example.com
+SEED_ADMIN_PASSWORD=Admin12345!
+SEED_CUSTOMER_EMAIL=customer@example.com
+SEED_CUSTOMER_PASSWORD=Customer12345!
+SUPER_ADMIN_EMAIL=menglyck2@gmail.com
+SUPER_ADMIN_NAME=Mengly
+SUPER_ADMIN_PASSWORD=replace-with-a-strong-password
+```
+
+4. Add the KHQR variables you use in production:
+
+```env
+KHQR_API_BASE_URL=https://lorndavid.online
+BAKONG_ACCOUNT_ID=your_bakong_account_id@bankname
+BAKONG_MERCHANT_NAME=Your Store Name
+```
+
+5. Generate a public Railway domain and deploy. Startup automatically runs Prisma migrations, bootstraps or synchronizes the super admin, and seeds demo data.
+6. Verify `https://your-domain/api/health`, then open the generated domain.
+
+If Railway does not discover `railway.toml`, set the web service root directory to `/`, Dockerfile path to `Dockerfile`, and healthcheck path to `/api/health`.
+
+---
+
 ## Security & Reliability
 
 - **Authentication & Sessions:** Passwords hashed with bcrypt; HTTP-only SameSite=Lax session cookies storing cryptographic SHA-256 tokens.

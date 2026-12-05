@@ -15,7 +15,12 @@ async function main() {
 
 	const existing = await prisma.user.findUnique({ where: { email }, select: { role: true } });
 	if (existing) {
-		throw new Error(`An account for ${email} already exists with role ${existing.role}; no account or password was changed.`);
+		if (existing.role !== 'SUPER_ADMIN') {
+			throw new Error(`An account for ${email} already exists with role ${existing.role}; no account or password was changed.`);
+		}
+		await prisma.user.update({ where: { email }, data: { name } });
+		console.info(`The super-admin account for ${email} already exists; its name was synchronized.`);
+		return;
 	}
 
 	await prisma.user.create({
