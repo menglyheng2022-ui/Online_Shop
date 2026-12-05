@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Mekong Market
 
 A modern bilingual English–Khmer e-commerce platform for Cambodian-made goods. Built with a Vue 3/Vite storefront and an Express REST API backed by MySQL and Prisma. KHQR wallet deposits are credited only after provider verification; balances are store credit and cannot be withdrawn. Escrow and delivery statuses remain database-tracked and do not initiate separate payouts.
@@ -227,3 +228,6 @@ npm --prefix frontend run build
 - **Application Security:** Helmet security headers, credentialed CORS, Zod schema validation, API rate limiting, and parameterized Prisma queries prevent SQL injection and brute-force attacks.
 
 See [docs/api.md](docs/api.md) for REST API endpoints and wallet top-up behavior.
+=======
+# Online_Shop
+>>>>>>> e92a2cf00c267e594c064b9cdd85596c25ea8524
