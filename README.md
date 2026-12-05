@@ -227,7 +227,7 @@ The repository includes a root `Dockerfile` and `railway.toml`. It deploys the V
 3. Add these variables to the web service:
 
 ```env
-DATABASE_URL=${{MySQL.DATABASE_URL}}
+DATABASE_URL=${{MySQL.MYSQL_URL}}
 NODE_ENV=production
 COOKIE_SECURE=true
 FRONTEND_ORIGIN=https://${{RAILWAY_PUBLIC_DOMAIN}}
