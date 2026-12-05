@@ -59,7 +59,7 @@ docs/api.md                           REST endpoint reference and escrow request
 
 ## Requirements
 
-- **Node.js:** 20+ and npm
+- **Node.js:** 22+ and npm
 - **Database:** MySQL on XAMPP (`http://localhost/phpmyadmin`) or MariaDB on port `3306`
 
 ---
@@ -217,6 +217,31 @@ npm --prefix frontend run build
 ```
 
 ---
+
+## Run with Docker Desktop
+
+This starts the web app and a private MySQL container. MySQL data is kept in a named Docker volume.
+
+1. Start Docker Desktop.
+2. Create `backend/.env` from the example if needed:
+
+   ```powershell
+   Copy-Item backend\.env.example backend\.env
+   ```
+
+   Set `SUPER_ADMIN_PASSWORD` in `backend/.env` to a private password between 10 and 128 characters before starting.
+
+3. From the repository root, build and start the services:
+
+   ```powershell
+   docker compose up --build -d
+   ```
+
+4. Open [http://localhost:4000](http://localhost:4000). Check the API at [http://localhost:4000/api/health](http://localhost:4000/api/health).
+
+Compose overrides the local `DATABASE_URL` to use the MySQL container, waits for MySQL to become healthy, and runs migrations during app startup. View app logs with `docker compose logs -f app`; stop the services with `docker compose down` (database data is retained).
+
+The default MySQL password is only for local development. For a hosted Docker Compose server, set a strong, URL-safe `MYSQL_ROOT_PASSWORD` in the repository-root `.env` file and use HTTPS. Do not expose the database port publicly.
 
 ## Railway Deployment
 
