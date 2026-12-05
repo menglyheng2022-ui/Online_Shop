@@ -1,5 +1,5 @@
 -- AlterTable
-ALTER TABLE `wallettransaction` ADD COLUMN `walletTopUpId` VARCHAR(191) NULL,
+ALTER TABLE `WalletTransaction` ADD COLUMN `walletTopUpId` VARCHAR(191) NULL,
     MODIFY `type` ENUM('ADMIN_CREDIT', 'ADMIN_DEBIT', 'KHQR_TOP_UP', 'ORDER_HOLD', 'ORDER_RELEASE', 'ORDER_REFUND') NOT NULL;
 
 -- CreateTable
