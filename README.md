@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Mekong Market
 
 A modern bilingual English–Khmer e-commerce platform for Cambodian-made goods. Built with a Vue 3/Vite storefront and an Express REST API backed by MySQL and Prisma. KHQR wallet deposits are credited only after provider verification; balances are store credit and cannot be withdrawn. Escrow and delivery statuses remain database-tracked and do not initiate separate payouts.
