@@ -229,7 +229,7 @@ This starts the web app and a private MySQL container. MySQL data is kept in a n
    Copy-Item backend\.env.example backend\.env
    ```
 
-   Set `SUPER_ADMIN_PASSWORD` in `backend/.env` to a private password between 10 and 128 characters before starting.
+   Set `SUPER_ADMIN_PASSWORD` in `backend/.env` to a private password between 10 and 128 characters before starting. The bootstrap also accepts `SEED_SUPERADMIN_EMAIL` and `SEED_SUPERADMIN_PASSWORD`; set `SUPER_ADMIN_NAME` if you want to customize its display name.
 
 3. From the repository root, build and start the services:
 
