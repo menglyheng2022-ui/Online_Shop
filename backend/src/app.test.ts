@@ -10,6 +10,11 @@ describe('API', () => {
     expect(response.body).toEqual({ success: true, data: { status: 'ok' } });
   });
 
+  it('allows catalog images from Unsplash in the content security policy', async () => {
+    const response = await request(app).get('/api/health');
+    expect(response.headers['content-security-policy']).toContain("img-src 'self' data: https://images.unsplash.com");
+  });
+
   it('returns a consistent JSON response for unknown routes', async () => {
     const response = await request(app).get('/api/not-a-route');
     expect(response.status).toBe(404);
